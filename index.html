@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>TikTok Shop - Creator Pilot Program</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #121212;
+  }
+
+  .page {
+    max-width: 430px;
+    margin: 0 auto;
+    height: 100vh;
+    height: 100dvh;
+    background: #121212;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===== TOP BANNER ===== */
+  .top-banner {
+    background: linear-gradient(135deg, #2A1A0E 0%, #3D1A1A 40%, #1A1A2E 70%, #2D1B3D 100%);
+    padding: 14px 20px 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .top-banner::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: -30px;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(255,59,92,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .top-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(37,244,238,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  /* Decorative floating elements */
+  .deco-coin {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    box-shadow: none;
+    animation: floatCoin 3s ease-in-out infinite;
+  }
+
+  .deco-coin.c1 { top: 10px; left: 12px; animation-delay: 0s; }
+  .deco-coin.c2 { top: 30px; right: 15px; animation-delay: 0.5s; font-size: 14px; }
+  .deco-coin.c3 { bottom: 25px; left: 25px; animation-delay: 1s; font-size: 12px; }
+  .deco-coin.c4 { top: 18px; right: 55px; animation-delay: 1.5s; font-size: 11px; }
+
+  @keyframes floatCoin {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(15deg); }
+  }
+
+  .deco-star {
+    position: absolute;
+    font-size: 14px;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+
+  .deco-star.s1 { top: 14px; left: 55px; animation-delay: 0.3s; }
+  .deco-star.s2 { bottom: 18px; right: 30px; animation-delay: 0.8s; font-size: 12px; }
+  .deco-star.s3 { top: 40px; left: 42%; animation-delay: 1.2s; font-size: 10px; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .spots-text {
+    font-size: 18px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .spots-text .yellow { color: #FFB74D; }
+  .spots-text .red { color: #FF3B5C; }
+
+  /* ===== GIRL IMAGE / TikTok-style ===== */
+  .girl-container {
+    position: relative;
+    z-index: 2;
+    margin: 0 auto;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .girl-avatar {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    animation: avatarPulse 2s ease-in-out infinite;
+    box-shadow: 0 4px 20px rgba(255, 59, 92, 0.4);
+  }
+
+  .girl-avatar .avatar-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3D2E1F, #4A3228, #3D2233);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .girl-svg { width: 100%; height: 100%; }
+
+  @keyframes avatarPulse {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 4px 20px rgba(255, 59, 92, 0.4);
+    }
+    50% {
+      transform: scale(1.06);
+      box-shadow: 0 6px 30px rgba(255, 59, 92, 0.6), 0 0 0 6px rgba(255, 59, 92, 0.15);
+    }
+  }
+
+  .avatar-ring {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 2.5px solid transparent;
+    border-top-color: #FF3B5C;
+    border-right-color: #25F4EE;
+    animation: ringRotate 3s linear infinite;
+  }
+
+  @keyframes ringRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .music-note {
+    position: absolute;
+    font-size: 14px;
+    opacity: 0;
+    animation: musicFloat 2.5s ease-out infinite;
+  }
+
+  .music-note.n1 { right: -8px; top: 15px; animation-delay: 0s; }
+  .music-note.n2 { left: -12px; top: 30px; animation-delay: 0.8s; }
+  .music-note.n3 { right: -4px; bottom: 20px; animation-delay: 1.6s; }
+
+  @keyframes musicFloat {
+    0% { opacity: 0; transform: translateY(0) rotate(0deg); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-30px) rotate(-30deg) translateX(12px); }
+  }
+
+  /* ===== CONTENT AREA ===== */
+  .content {
+    padding: 10px 20px 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .main-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #E8E8E8;
+    text-align: center;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  .description {
+    font-size: 11.5px;
+    color: #8A8A8A;
+    text-align: center;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+
+  .description strong { color: #D4D4D4; }
+
+  /* Benefits list */
+  .benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #1E1E1E;
+    border-radius: 10px;
+    border: 1px solid #2A2A2A;
+  }
+
+  .benefit-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .benefit-icon.green { background: #1B3A1B; }
+  .benefit-icon.blue { background: #1A2A3D; }
+  .benefit-icon.purple { background: #2D1A3D; }
+
+  .benefit-text {
+    font-size: 11.5px;
+    color: #A0A0A0;
+    line-height: 1.3;
+  }
+
+  .benefit-text strong { color: #E0E0E0; font-weight: 700; }
+
+  /* Eligible section */
+  .eligible-section {
+    text-align: center;
+    margin-bottom: 8px;
+    padding: 10px;
+    background: linear-gradient(135deg, #1B2E1B, #1E2E1A);
+    border-radius: 10px;
+    border: 1px solid #2A3A2A;
+  }
+
+  .eligible-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #66BB6A;
+  }
+
+  .eligible-badge .check-circle {
+    width: 20px;
+    height: 20px;
+    background: #388E3C;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  /* Guidelines */
+  .guidelines {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 0;
+    padding: 0 2px;
+  }
+
+  .guidelines .checkbox {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #388E3C;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #388E3C;
+    color: white;
+    font-size: 10px;
+    font-weight: 900;
+  }
+
+  .guidelines-text {
+    font-size: 10px;
+    color: #666;
+    line-height: 1.4;
+  }
+
+  .guidelines-text a { color: #5C9CE6; text-decoration: none; }
+
+  /* ===== JOIN NOW BUTTON ===== */
+  .join-btn-wrapper {
+    padding: 10px 20px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom, 16px));
+    flex-shrink: 0;
+  }
+
+  .join-btn {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #FF3B5C 0%, #FF2D55 50%, #E91E63 100%);
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    animation: btnPulse 2s ease-in-out infinite;
+    box-shadow: 0 4px 25px rgba(255, 59, 92, 0.5);
+    z-index: 10;
+  }
+
+  .join-btn:active {
+    transform: scale(0.95);
+    animation: none;
+  }
+
+  @keyframes btnPulse {
+    0%, 100% {
+      box-shadow: 0 4px 25px rgba(255, 59, 92, 0.5);
+      transform: scale(1);
+    }
+    50% {
+      box-shadow: 0 6px 40px rgba(255, 59, 92, 0.7), 0 0 0 10px rgba(255, 59, 92, 0.1), 0 0 0 20px rgba(255, 59, 92, 0.05);
+      transform: scale(1.03);
+    }
+  }
+
+  .join-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shimmer 2.5s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    50%, 100% { left: 100%; }
+  }
+
+  .join-btn span { position: relative; z-index: 2; }
+
+  /* ===== CONFETTI CANVAS ===== */
+  #confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ===== SUCCESS OVERLAY ===== */
+  .success-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9998;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .success-overlay.active { opacity: 1; pointer-events: auto; }
+
+  .success-card {
+    background: #1E1E1E;
+    border-radius: 24px;
+    padding: 32px 24px;
+    text-align: center;
+    max-width: 300px;
+    width: 85%;
+    transform: scale(0.8);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 1px solid #333;
+  }
+
+  .success-overlay.active .success-card { transform: scale(1); }
+
+  .success-emoji {
+    font-size: 56px;
+    margin-bottom: 12px;
+    animation: successBounce 0.6s ease;
+  }
+
+  @keyframes successBounce {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+
+  .success-title { font-size: 20px; font-weight: 800; color: #E8E8E8; margin-bottom: 6px; }
+  .success-text { font-size: 13px; color: #888; margin-bottom: 20px; }
+
+  .success-close {
+    width: 100%;
+    height: 44px;
+    border: none;
+    border-radius: 22px;
+    background: #FF3B5C;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .waving-hand {
+    transform-origin: 80px 58px;
+    animation: wave 1.5s ease-in-out infinite;
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(15deg); }
+    75% { transform: rotate(-10deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <!-- TOP BANNER -->
+  <div class="top-banner">
+    <div class="deco-coin c1">🎁</div>
+    <div class="deco-coin c2">🎁</div>
+    <div class="deco-coin c3">🎁</div>
+    <div class="deco-coin c4">🎁</div>
+    <div class="deco-star s1">✨</div>
+    <div class="deco-star s2">⭐</div>
+    <div class="deco-star s3">✨</div>
+
+    <div class="spots-text">
+      <span class="yellow">SPOTS ARE</span> <span class="red">LIMITED.</span>
+    </div>
+
+    <!-- TikTok-style animated girl avatar -->
+    <div class="girl-container">
+      <div class="avatar-ring"></div>
+      <div class="girl-avatar">
+        <div class="avatar-inner">
+          <svg class="girl-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="42" rx="32" ry="34" fill="#5C3D2E"/>
+            <ellipse cx="60" cy="48" rx="26" ry="28" fill="#FDBF8E"/>
+            <path d="M34 38 Q38 20 60 18 Q82 20 86 38 Q84 30 60 28 Q36 30 34 38Z" fill="#5C3D2E"/>
+            <path d="M34 38 Q28 55 32 75 Q34 70 36 60 Q35 48 34 38Z" fill="#5C3D2E"/>
+            <path d="M86 38 Q92 55 88 75 Q86 70 84 60 Q85 48 86 38Z" fill="#5C3D2E"/>
+            <ellipse cx="48" cy="47" rx="4" ry="4.5" fill="#2C1810"/>
+            <ellipse cx="72" cy="47" rx="4" ry="4.5" fill="#2C1810"/>
+            <circle cx="49.5" cy="45.5" r="1.5" fill="white"/>
+            <circle cx="73.5" cy="45.5" r="1.5" fill="white"/>
+            <path d="M42 40 Q48 37 54 40" stroke="#3E2723" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M66 40 Q72 37 78 40" stroke="#3E2723" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M50 58 Q60 67 70 58" stroke="#D4845A" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <ellipse cx="42" cy="56" rx="5" ry="3" fill="#FFB6C1" opacity="0.5"/>
+            <ellipse cx="78" cy="56" rx="5" ry="3" fill="#FFB6C1" opacity="0.5"/>
+            <rect x="37" y="41" width="18" height="13" rx="3" fill="#161823" opacity="0.85"/>
+            <rect x="65" y="41" width="18" height="13" rx="3" fill="#161823" opacity="0.85"/>
+            <line x1="55" y1="47" x2="65" y2="47" stroke="#161823" stroke-width="2"/>
+            <line x1="37" y1="47" x2="30" y2="44" stroke="#161823" stroke-width="2"/>
+            <line x1="83" y1="47" x2="90" y2="44" stroke="#161823" stroke-width="2"/>
+            <line x1="40" y1="44" x2="44" y2="44" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="68" y1="44" x2="72" y2="44" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M40 72 Q42 68 60 68 Q78 68 80 72 L85 95 Q72 100 60 100 Q48 100 35 95 Z" fill="#FF6B9D"/>
+            <g class="waving-hand">
+              <circle cx="95" cy="38" r="7" fill="#FDBF8E"/>
+              <path d="M88 40 L80 58" stroke="#FDBF8E" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="93" cy="32" r="3" fill="#FDBF8E"/>
+              <circle cx="97" cy="33" r="3" fill="#FDBF8E"/>
+              <circle cx="99" cy="37" r="2.5" fill="#FDBF8E"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="music-note n1">🎵</div>
+      <div class="music-note n2">🎶</div>
+      <div class="music-note n3">🎵</div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <h1 class="main-title">Join the Creator Pilot<br>Program and start earning</h1>
+
+    <p class="description">
+      This program allows <strong>creators</strong> to earn on
+      TikTok Shop with as few as <strong>1,000 followers</strong>.
+      You can create <strong>shoppable videos</strong>
+      and earn a <strong>standard 5%</strong> commission on
+      popular items every week. Learn more.
+    </p>
+
+    <div class="benefits">
+      <div class="benefit-item">
+        <div class="benefit-icon green">💰</div>
+        <div class="benefit-text"><strong>Earn commissions</strong> on every sale from your shoppable content</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon blue">📦</div>
+        <div class="benefit-text"><strong>Product samples</strong> sent to you for creating content</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon purple">📈</div>
+        <div class="benefit-text"><strong>Grow your audience</strong> with boosted visibility on TikTok</div>
+      </div>
+    </div>
+
+    <div class="eligible-section">
+      <div class="eligible-badge">
+        <div class="check-circle">✓</div>
+        You are eligible to apply!
+      </div>
+    </div>
+
+    <div class="guidelines">
+      <div class="checkbox">✓</div>
+      <div class="guidelines-text">
+        Meet our <a href="#">Community Guidelines</a>.
+        By continuing, you agree to the <a href="#">TikTok Shop Creator Agreement</a> and acknowledge that you have reviewed the <a href="#">TikTok Shop Creator Privacy Policy</a>. Approval is subject to checks.
+      </div>
+    </div>
+  </div>
+
+  <!-- JOIN NOW BUTTON -->
+  <div class="join-btn-wrapper">
+    <button class="join-btn" id="joinBtn" onclick="handleJoinClick(event)">
+      <span>Join now</span>
+    </button>
+  </div>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-emoji">🎉</div>
+    <div class="success-title">Welcome aboard!</div>
+    <div class="success-text">You've successfully joined the Creator Pilot Program. Start creating!</div>
+    <button class="success-close" onclick="closeSuccess()">Let's go!</button>
+  </div>
+</div>
+
+<canvas id="confetti-canvas"></canvas>
+
+<script>
+class ConfettiEngine {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.particles = [];
+    this.running = false;
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+  }
+  resize() {
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+  }
+  createParticle(x, y) {
+    const colors = [
+      '#FF3B5C', '#FF6B9D', '#25F4EE', '#FFD700', '#FF69B4',
+      '#7B68EE', '#00CED1', '#FF4500', '#32CD32', '#FF1493',
+      '#00BFFF', '#FFD700', '#FF6347', '#9370DB', '#20B2AA',
+      '#FFA07A', '#87CEEB', '#DDA0DD', '#98FB98', '#F0E68C'
+    ];
+    const shapes = ['rect', 'circle', 'triangle', 'star', 'ribbon'];
+    return {
+      x: x + (Math.random() - 0.5) * 40, y: y,
+      vx: (Math.random() - 0.5) * 25, vy: Math.random() * -28 - 12,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      size: Math.random() * 12 + 6, rotation: Math.random() * 360,
+      rotationSpeed: (Math.random() - 0.5) * 15,
+      gravity: 0.35 + Math.random() * 0.15, drag: 0.97 + Math.random() * 0.02,
+      opacity: 1, shape: shapes[Math.floor(Math.random() * shapes.length)],
+      wobble: Math.random() * 10, wobbleSpeed: Math.random() * 0.1 + 0.05,
+      wobblePhase: Math.random() * Math.PI * 2, life: 0
+    };
+  }
+  launch(x, y, count = 200) {
+    for (let i = 0; i < count; i++) this.particles.push(this.createParticle(x, y));
+    for (let i = 0; i < 80; i++) {
+      const p = this.createParticle(Math.random() * this.canvas.width, -20);
+      p.vy = Math.random() * 5 + 3; p.vx = (Math.random() - 0.5) * 10;
+      this.particles.push(p);
+    }
+    for (let i = 0; i < 50; i++) {
+      const p = this.createParticle(0, this.canvas.height * 0.5);
+      p.vx = Math.random() * 20 + 5; p.vy = Math.random() * -15 - 5;
+      this.particles.push(p);
+    }
+    for (let i = 0; i < 50; i++) {
+      const p = this.createParticle(this.canvas.width, this.canvas.height * 0.5);
+      p.vx = -(Math.random() * 20 + 5); p.vy = Math.random() * -15 - 5;
+      this.particles.push(p);
+    }
+    if (!this.running) { this.running = true; this.animate(); }
+  }
+  drawShape(ctx, p) {
+    ctx.save(); ctx.translate(p.x, p.y);
+    ctx.rotate((p.rotation * Math.PI) / 180);
+    ctx.globalAlpha = p.opacity; ctx.fillStyle = p.color;
+    const s = p.size;
+    switch (p.shape) {
+      case 'rect': ctx.fillRect(-s/2, -s/4, s, s/2); break;
+      case 'circle': ctx.beginPath(); ctx.arc(0,0,s/2,0,Math.PI*2); ctx.fill(); break;
+      case 'triangle': ctx.beginPath(); ctx.moveTo(0,-s/2); ctx.lineTo(-s/2,s/2); ctx.lineTo(s/2,s/2); ctx.closePath(); ctx.fill(); break;
+      case 'star': ctx.beginPath(); for(let i=0;i<5;i++){const a=(i*4*Math.PI)/5-Math.PI/2; ctx.lineTo(Math.cos(a)*s/2,Math.sin(a)*s/2);} ctx.closePath(); ctx.fill(); break;
+      case 'ribbon': ctx.fillRect(-s/6,-s,s/3,s*2); break;
+    }
+    ctx.restore();
+  }
+  animate() {
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    for (let i = this.particles.length - 1; i >= 0; i--) {
+      const p = this.particles[i];
+      p.life++; p.vy += p.gravity; p.vx *= p.drag; p.vy *= p.drag;
+      p.x += p.vx + Math.sin(p.wobblePhase + p.life * p.wobbleSpeed) * p.wobble * 0.1;
+      p.y += p.vy; p.rotation += p.rotationSpeed;
+      if (p.life > 100) p.opacity -= 0.02;
+      if (p.opacity <= 0 || p.y > this.canvas.height + 50) { this.particles.splice(i, 1); continue; }
+      this.drawShape(this.ctx, p);
+    }
+    if (this.particles.length > 0) requestAnimationFrame(() => this.animate());
+    else this.running = false;
+  }
+}
+
+const canvas = document.getElementById('confetti-canvas');
+const confetti = new ConfettiEngine(canvas);
+
+function handleJoinClick(e) {
+  const rect = e.target.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  if (navigator.vibrate) navigator.vibrate([50, 30, 100]);
+  confetti.launch(x, y, 250);
+  setTimeout(() => confetti.launch(window.innerWidth / 2, window.innerHeight / 2, 150), 300);
+  setTimeout(() => document.getElementById('successOverlay').classList.add('active'), 800);
+}
+
+function closeSuccess() {
+  document.getElementById('successOverlay').classList.remove('active');
+}
+
+document.addEventListener('touchend', function(e) {
+  e.preventDefault();
+  e.target.click();
+}, { passive: false });
+</script>
+</body>
+</html>
